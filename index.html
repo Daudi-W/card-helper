@@ -10,29 +10,37 @@
   <title>刷哪張 — CUBE / Richart / 大戶</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app">
     <header class="topbar">
       <div class="title-row">
-        <h1>刷哪張</h1>
-        <button id="rulesBtn" class="icon-btn" type="button" aria-label="三張卡規則總覽" title="規則總覽">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-        </button>
+        <div class="brand">
+          <img class="brand-icon" src="icon-180.png" alt="" width="24" height="24" />
+          <h1>刷哪張</h1>
+        </div>
+        <div class="title-actions">
+          <button id="rulesBtn" class="icon-btn" type="button" aria-label="設定與三張卡規則" title="設定與規則">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="search-wrap">
         <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" inputmode="search" placeholder="輸入店名或消費（如 7-11、蝦皮、全聯、加油…）" autocomplete="off" />
+        <input id="searchInput" type="search" inputmode="search" placeholder="搜店名或消費（7-11、全聯、蝦皮、加油…）" autocomplete="off" />
         <button id="clearBtn" class="clear-btn hidden" type="button" aria-label="清除搜尋">✕</button>
       </div>
+
+      <div id="quickChips" class="quick-chips" aria-label="常用秒查"></div>
 
       <div class="toggles">
         <button id="dawhoCapToggle" class="toggle-chip" type="button" aria-pressed="false">
           <span class="dot"></span>
-          <span id="dawhoCapLabel">大戶 $16,000 額度內</span>
+          <span id="dawhoCapLabel">大戶 $16,000 內</span>
         </button>
         <button id="holidayToggle" class="toggle-chip" type="button" aria-pressed="false">
           <span class="dot"></span>
@@ -48,17 +56,26 @@
     <footer class="footer">
       <span id="updatedNote">規則基準：2026-12</span>
       <span>・</span>
-      <span>無廣告・本機離線可用</span>
+      <span id="resetNote">大戶自動歸零：每月 1 日</span>
     </footer>
   </div>
 
-  <!-- 規則總覽彈窗 -->
+  <!-- 設定與規則彈窗 -->
   <div id="rulesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
     <div class="modal-backdrop" id="modalBackdrop"></div>
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2 id="rulesTitle">我的三張卡設定</h2>
+        <h2 id="rulesTitle">設定與三張卡規則</h2>
         <button id="closeRulesBtn" class="icon-btn" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="setting-box">
+        <label class="setting-row" for="closingDaySelect">
+          <span>
+            <strong>大戶卡每月結帳日</strong>
+            <small>過了這天自動把「大戶已滿」重置回額度內</small>
+          </span>
+          <select id="closingDaySelect"></select>
+        </label>
       </div>
       <div id="rulesBody" class="modal-body"></div>
     </div>

@@ -1,4 +1,4 @@
-const CACHE = "card-helper-v1";
+const CACHE = "card-helper-v2";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,7 +6,9 @@ const ASSETS = [
   "./app.js",
   "./cards-data.json",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-180.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {

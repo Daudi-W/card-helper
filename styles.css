@@ -31,7 +31,7 @@ html, body {
 .app {
   max-width: 640px;
   margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  padding: max(10px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
 }
 
 .topbar {
@@ -39,19 +39,31 @@ html, body {
   top: 0;
   z-index: 10;
   background: var(--bg);
-  padding: 4px 0 10px;
+  padding: 2px 0 8px;
+  border-bottom: 1px solid transparent;
 }
 
 .title-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  border-radius: 6px;
+  display: block;
 }
 
 .title-row h1 {
   margin: 0;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -78,7 +90,7 @@ html, body {
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .search-icon {
@@ -92,7 +104,7 @@ html, body {
   width: 100%;
   height: 42px;
   padding: 0 36px 0 36px;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
@@ -123,10 +135,41 @@ html, body {
   cursor: pointer;
 }
 
+.quick-chips {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 7px;
+}
+
+.quick-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-chip {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-sub);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.quick-chip.active {
+  background: var(--best-bg);
+  border-color: var(--best-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .toggles {
   display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin-bottom: 8px;
   flex-wrap: wrap;
 }
 
@@ -134,15 +177,14 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
+  height: 29px;
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-sub);
-  font-size: 13px;
+  font-size: 12.5px;
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .toggle-chip .dot {
@@ -177,7 +219,7 @@ html, body {
 
 .cat-btn {
   flex: 0 0 auto;
-  height: 32px;
+  height: 31px;
   padding: 0 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -214,7 +256,7 @@ html, body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 13px;
+  padding: 11px 12px;
 }
 
 .scenario-head {
@@ -222,12 +264,12 @@ html, body {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .scenario-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text);
 }
@@ -235,27 +277,43 @@ html, body {
 .option-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
-.option-row {
+/* 第一名醒目卡片 */
+.option-row.best {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: 10px;
   align-items: start;
-  padding: 8px 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--best-border);
+  background: var(--best-bg);
+}
+
+.option-row.best .rate-num {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* 次要選項更緊湊 */
+.option-row {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 6px 9px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: #fcfbf9;
 }
 
-.option-row.best {
-  background: var(--best-bg);
-  border-color: var(--best-border);
-}
-
 .option-row.excluded {
-  opacity: 0.62;
+  opacity: 0.6;
   background: var(--surface-muted);
 }
 
@@ -268,14 +326,10 @@ html, body {
 }
 
 .rate-num {
-  font-size: 19px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.option-row.best .rate-num {
-  color: var(--accent);
 }
 
 .best-tag {
@@ -284,7 +338,7 @@ html, body {
   font-weight: 700;
   color: #ffffff;
   background: var(--accent);
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 4px;
 }
 
@@ -297,7 +351,7 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .card-pill {
@@ -324,13 +378,13 @@ html, body {
 }
 
 .opt-note {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-sub);
   margin: 0;
 }
 
 .footer {
-  margin-top: 22px;
+  margin-top: 20px;
   text-align: center;
   font-size: 12px;
   color: var(--text-sub);
@@ -360,7 +414,7 @@ html, body {
   position: relative;
   width: 100%;
   max-width: 640px;
-  max-height: 82vh;
+  max-height: 84vh;
   overflow-y: auto;
   background: var(--surface);
   border-radius: 16px 16px 0 0;
@@ -389,11 +443,47 @@ html, body {
   font-size: 17px;
 }
 
+.setting-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.setting-row strong {
+  display: block;
+  font-size: 14px;
+}
+
+.setting-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.setting-row select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+}
+
 .rule-item {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
-  margin-bottom: 10px;
+  padding: 10px 12px;
+  margin-bottom: 9px;
 }
 
 .rule-item-head {
@@ -401,7 +491,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .rule-level {
