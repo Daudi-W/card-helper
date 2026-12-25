@@ -1,0 +1,666 @@
+{
+  "updatedAt": "2026-12-25",
+  "userProfile": {
+    "dawhoMonthlyCapSpend": 16000,
+    "dawhoMonthlyCapReward": 400
+  },
+  "cards": {
+    "richart": {
+      "id": "richart",
+      "name": "台新 Richart",
+      "short": "Richart",
+      "level": "Level 2（台新帳戶自扣）",
+      "color": "#c93b2b",
+      "bg": "#fdf0ee",
+      "switchApp": "Richart Life App（當天 23:59 前切，每日限 1 次）",
+      "summary": "Pay著刷（台新Pay）3.8%、LINE Pay 2.3%；天天/大筆/好饗/數趣/玩旅 3.3%；假日刷 2%；保費免切 1.3%"
+    },
+    "cube": {
+      "id": "cube",
+      "name": "國泰 CUBE",
+      "short": "CUBE",
+      "level": "Level 2（3%）",
+      "color": "#1d7a46",
+      "bg": "#edf7f1",
+      "switchApp": "CUBE App（消費前先切，每日限 1 次）",
+      "summary": "玩數位 / 樂饗購 / 趣旅行 3% 無上限；集精選 2%（全聯、超商、家樂福、中油直營、IKEA、充電停車）"
+    },
+    "dawho": {
+      "id": "dawho",
+      "name": "永豐大戶",
+      "short": "大戶",
+      "level": "大戶等級（免切換）",
+      "color": "#9b6b1e",
+      "bg": "#fbf5e8",
+      "switchApp": "免切換（自動扣繳＋電子帳單）",
+      "summary": "國內一般 3.5%、國外 4.5%（加碼上限 $400/月 ≈ 刷 $16,000，超過降 1%/2%）；悠遊卡自動加值 3%（上限 $100/月）"
+    }
+  },
+  "categories": [
+    { "id": "all", "label": "全部", "icon": "grid" },
+    { "id": "cvs", "label": "超商", "icon": "store" },
+    { "id": "food", "label": "餐飲外送", "icon": "utensils" },
+    { "id": "online", "label": "網購 AI", "icon": "laptop" },
+    { "id": "mart", "label": "全聯量販", "icon": "cart" },
+    { "id": "pay", "label": "LINE / TWQR", "icon": "qr" },
+    { "id": "dept", "label": "百貨居家", "icon": "bag" },
+    { "id": "transit", "label": "加油交通", "icon": "car" },
+    { "id": "travel", "label": "海外旅遊", "icon": "plane" }
+  ],
+  "scenarios": [
+    {
+      "id": "cvs",
+      "name": "7-11 / 全家超商",
+      "category": "cvs",
+      "keywords": ["7-11", "711", "小七", "統一超商", "全家", "familymart", "超商", "便利商店", "ok", "萊爾富", "咖啡", "city cafe", "let's cafe"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay",
+          "note": "7-11／全家單筆限 $3,000；單筆滿 $27 才集 1 點（綁會員可一次累點）"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.0,
+          "plan": "免切換",
+          "payMethod": "悠遊卡自動加值",
+          "note": "一般刷卡不回饋，需靠悠遊卡自動加值拿 3%（加碼上限 $100/月 ≈ $3,333）"
+        },
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "限 7-11、全家實體門市；無上限"
+        }
+      ]
+    },
+    {
+      "id": "pxmart",
+      "name": "全聯福利中心（實體門市）",
+      "category": "mart",
+      "keywords": ["全聯", "pxmart", "px pay", "pxpay", "全支付", "買菜", "超市"],
+      "options": [
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "實體卡 / PX Pay",
+          "note": "限全聯實體門市（不含大全聯）；小樹點無上限"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.0,
+          "plan": "免切換",
+          "payMethod": "悠遊卡自動加值",
+          "note": "全聯一般刷卡排除；用大戶卡悠遊卡扣款觸發自動加值可拿 3%（上限 $100/月）"
+        },
+        {
+          "card": "richart",
+          "rate": 0,
+          "plan": "不適用",
+          "payMethod": "—",
+          "note": "全聯為台新一般消費排除通路，且不支援台新 Pay",
+          "excluded": true
+        }
+      ]
+    },
+    {
+      "id": "mcdonalds",
+      "name": "麥當勞",
+      "category": "food",
+      "keywords": ["麥當勞", "mcdonalds", "mcd", "速食", "得來速", "漢堡"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay（TWQR）",
+          "note": "門市支援 TWQR／台灣 Pay 掃碼即可拿 3.8%"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "國內一般消費；月刷 $16,000 內 3.5%，超過降 1%"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "好饗刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "若當天要刷其他餐廳或外送，用好饗刷也很划算"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "樂饗購",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "無上限"
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "name": "餐廳 / 咖啡廳 / 外送（Uber Eats・foodpanda）",
+      "category": "food",
+      "keywords": ["餐廳", "吃飯", "餐飲", "咖啡", "星巴克", "路易莎", "火鍋", "燒肉", "王品", "藏壽司", "壽司郎", "外送", "uber eats", "ubereats", "foodpanda", "熊貓", "聚餐", "早餐", "早午餐"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / AP / GP / 線上",
+          "note": "月刷 $16,000 內最省事不用切；超過 $16,000 改用 Richart"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "好饗刷",
+          "payMethod": "實體卡 / AP / GP / 瘋Pay",
+          "note": "全台餐飲＋外送＋影城 KTV 都涵蓋，額度高"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "樂饗購",
+          "payMethod": "實體卡 / AP / GP / 線上",
+          "note": "無上限；不含餐券與 Uber One 會員費"
+        }
+      ]
+    },
+    {
+      "id": "online-shopping",
+      "name": "網購（蝦皮 / momo / PChome / 酷澎 / 淘寶）",
+      "category": "online",
+      "keywords": ["蝦皮", "shopee", "momo", "pchome", "酷澎", "coupang", "淘寶", "天貓", "amazon", "網購", "電商", "博客來", "小樹購"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "線上刷卡",
+          "note": "台幣計價 3.5%（外幣如 Amazon 為 4.5%）；共用月上限 $16,000"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "數趣刷",
+          "payMethod": "線上刷卡",
+          "note": "大額網購或大戶額度滿了首選；蝦皮/momo/PChome/酷澎/Amazon/淘寶皆有"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "玩數位",
+          "payMethod": "線上刷卡",
+          "note": "無上限；PChome/小樹購排除儲值及電子票券"
+        }
+      ]
+    },
+    {
+      "id": "ai-streaming",
+      "name": "AI 工具 / 串流訂閱（ChatGPT・Claude・Netflix・App Store）",
+      "category": "online",
+      "keywords": ["chatgpt", "openai", "claude", "anthropic", "cursor", "gemini", "notion", "canva", "perplexity", "ai", "netflix", "disney", "disney+", "spotify", "youtube", "yt", "apple", "app store", "icloud", "google play", "steam", "訂閱", "串流"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 4.5,
+          "rateWhenDawhoCapped": 2.0,
+          "plan": "免切換",
+          "payMethod": "線上刷卡（外幣）",
+          "note": "境外請款多為外幣享 4.5%（扣 1.5% 手續費淨賺 3%）；月上限 $16,000 內"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "數趣刷",
+          "payMethod": "線上刷卡",
+          "note": "涵蓋 ChatGPT、Claude、Netflix、Disney+、Steam 等"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "玩數位",
+          "payMethod": "線上刷卡",
+          "note": "涵蓋 ChatGPT/Claude/Cursor/Gemini/Notion/Apple 媒體（不含實體 Apple Store）"
+        }
+      ]
+    },
+    {
+      "id": "linepay",
+      "name": "LINE Pay（小吃 / 飲料店 / 一般店家）",
+      "category": "pay",
+      "keywords": ["line pay", "linepay", "line", "飲料", "手搖", "小吃", "夜市", "全盈", "全盈+pay"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "LINE Pay 綁定",
+          "note": "國內一般消費店家皆認列；月上限 $16,000 內最划算（超商／繳費除外）"
+        },
+        {
+          "card": "richart",
+          "rate": 2.3,
+          "plan": "Pay 著刷",
+          "payMethod": "LINE Pay / 全盈+Pay",
+          "note": "大戶額度滿了就用這格，平常停在 Pay 著刷免切換"
+        },
+        {
+          "card": "richart",
+          "rate": 2.0,
+          "plan": "假日刷",
+          "payMethod": "LINE Pay 綁定",
+          "note": "僅限六日及國定假日，一般消費不限通路 2%",
+          "holidayOnly": true
+        }
+      ]
+    },
+    {
+      "id": "twqr",
+      "name": "台灣 Pay / TWQR（美廉社・燦坤・全國電子・大樹藥局・神腦）",
+      "category": "pay",
+      "keywords": ["台灣pay", "twqr", "美廉社", "燦坤", "全國電子", "大樹藥局", "神腦", "藥局", "3c", "家電"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay 掃 TWQR",
+          "note": "開 Richart Life 裡的台新 Pay 掃店家 TWQR，直接拿最高 3.8%"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "月上限 $16,000 內；大額買家電超過上限時優先用台新 Pay 3.8%"
+        }
+      ]
+    },
+    {
+      "id": "drugstore",
+      "name": "藥妝（康是美 / 屈臣氏 / 寶雅）",
+      "category": "mart",
+      "keywords": ["康是美", "屈臣氏", "寶雅", "poya", "藥妝", "cosmed", "watsons", "日用品"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay（限康是美）",
+          "note": "康是美支援台新 Pay 直接拿 3.8%；屈臣氏／寶雅不適用台新 Pay"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "三家通用，月上限 $16,000 內免切換"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "天天刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "康是美、屈臣氏、寶雅三家都有"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "樂饗購",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "限康是美、屈臣氏（不含寶雅）"
+        }
+      ]
+    },
+    {
+      "id": "hypermarket",
+      "name": "家樂福 / LOPIA / 唐吉訶德 / 大買家",
+      "category": "mart",
+      "keywords": ["家樂福", "carrefour", "lopia", "唐吉訶德", "donki", "大買家", "量販", "大賣場", "賣場"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "四家通用，月上限 $16,000 內免切換"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "天天刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "適用 LOPIA、唐吉訶德、大買家、萬家福等（家樂福請看大戶或 CUBE）"
+        },
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "適用家樂福、LOPIA；無上限"
+        }
+      ]
+    },
+    {
+      "id": "dept-store",
+      "name": "百貨 / Outlet（新光三越・SOGO・遠百・台茂・大江・華泰・三井）",
+      "category": "dept",
+      "keywords": ["百貨", "新光三越", "sogo", "遠百", "遠東", "101", "微風", "誠品", "台茂", "大江", "華泰", "三井", "outlet", "巨城", "lalaport", "環球", "京站", "夢時代", "漢神"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay（限新光三越）",
+          "note": "新光三越用台新 Pay 直接拿 3.8%"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "月上限 $16,000 內；若百貨單筆刷超過 $16,000 改用 Richart 或 CUBE"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "大筆刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "新光三越/SOGO/遠百/微風/101/華泰/三井等大額消費首選"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "樂饗購",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "涵蓋最廣（含台茂、大江、巨城、誠品、環球等桃園常用商場），無上限"
+        }
+      ]
+    },
+    {
+      "id": "home-fashion",
+      "name": "居家服飾（IKEA・特力屋・宜得利・UNIQLO・GU・NET・ZARA）",
+      "category": "dept",
+      "keywords": ["ikea", "宜家", "特力屋", "宜得利", "hola", "uniqlo", "gu", "net", "zara", "家具", "居家", "衣服", "服飾", "無印良品"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay（限 IKEA・NET）",
+          "note": "IKEA、NET 支援台新 Pay 直接 3.8%"
+        },
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "全通路通用，月上限 $16,000 內"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "大筆刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "IKEA、特力屋、宜得利、UNIQLO、GU、ZARA 皆適用，大額採購無壓力"
+        },
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "限 IKEA 宜家家居"
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "name": "加油（台灣中油直營 / 加油站）",
+      "category": "transit",
+      "keywords": ["加油", "中油", "cpc", "全國加油", "台塑", "台亞", "速邁樂", "汽油"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "不限中油直營或加盟站，月上限 $16,000 內都 3.5%"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "天天刷",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "限中油直營等指定加油站"
+        },
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "實體卡 / Apple Pay",
+          "note": "限台灣中油直營站"
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "name": "高鐵 / 台鐵 / Uber / 計程車 / 租車",
+      "category": "transit",
+      "keywords": ["高鐵", "thsr", "台鐵", "火車", "uber", "計程車", "55688", "台灣大車隊", "yoxi", "irent", "和運", "格上", "租車", "交通", "通勤"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / 線上 / App",
+          "note": "月上限 $16,000 內全適用"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "天天刷",
+          "payMethod": "實體卡 / 線上 / App",
+          "note": "高鐵、台鐵、Uber 等通勤交通"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "趣旅行",
+          "payMethod": "實體卡 / 線上 / App",
+          "note": "高鐵、Uber、yoxi、55688、iRent、和運、格上、Apple 錢包 Suica"
+        }
+      ]
+    },
+    {
+      "id": "ev-parking",
+      "name": "充電站 / 停車（U-POWER・EVOASIS・車麻吉・uTagGo）",
+      "category": "transit",
+      "keywords": ["充電", "停車", "u-power", "evoasis", "evalue", "tail", "icharging", "車麻吉", "utaggo", "etag", "電動車"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "App 綁卡",
+          "note": "月上限 $16,000 內；若屬一般消費可享 3.5%"
+        },
+        {
+          "card": "cube",
+          "rate": 2.0,
+          "plan": "集精選",
+          "payMethod": "App 綁卡",
+          "note": "U-POWER/EVOASIS/EVALUE/車麻吉(不含加油充電)/uTagGo(不含月租)"
+        }
+      ]
+    },
+    {
+      "id": "overseas",
+      "name": "海外消費（實體刷卡 / 日本 / 韓國 / 外幣網購）",
+      "category": "travel",
+      "keywords": ["海外", "國外", "出國", "日本", "韓國", "外幣", "日幣", "韓元", "美金", "lawson", "biccamera", "gs25", "daiso", "suica", "迪士尼", "環球影城"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 4.5,
+          "rateWhenDawhoCapped": 2.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / Apple Pay / 線上",
+          "note": "扣 1.5% 海外手續費淨賺 3%；月上限 $16,000（超過降 2%，仍免切換）"
+        },
+        {
+          "card": "richart",
+          "rate": 3.8,
+          "plan": "Pay 著刷",
+          "payMethod": "台新 Pay+（日韓指定店）",
+          "note": "限日本 LAWSON/BicCamera、韓國 GS25/DAISO 等台新 Pay+ 通路"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "玩旅刷",
+          "payMethod": "實體卡 / AP / 線上",
+          "note": "海外實體＋線上外幣皆有，大額出國消費主力"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "趣旅行",
+          "payMethod": "海外實體刷卡 / Suica",
+          "note": "限海外實體消費、日本指定樂園、Suica/PASMO/ICOCA 儲值"
+        }
+      ]
+    },
+    {
+      "id": "flight-hotel",
+      "name": "機票 / 飯店 / 訂房網（Agoda・Booking・Klook・KKday・旅行社）",
+      "category": "travel",
+      "keywords": ["機票", "航空", "華航", "長榮", "星宇", "虎航", "飯店", "住宿", "訂房", "agoda", "booking", "airbnb", "trip", "klook", "kkday", "旅行社", "雄獅", "可樂", "易遊網", "旅遊"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 4.5,
+          "rateWhenDawhoCapped": 2.0,
+          "plan": "免切換",
+          "payMethod": "線上刷卡（外幣請款）",
+          "note": "外幣請款 4.5%（台幣請款 3.5%），但上限僅 $16,000，買大額機票／團費建議換 Richart"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "玩旅刷",
+          "payMethod": "線上 / 現場刷卡",
+          "note": "大額機票、訂房、旅行社首選，額度高不怕爆上限"
+        },
+        {
+          "card": "cube",
+          "rate": 3.0,
+          "plan": "趣旅行",
+          "payMethod": "線上 / 現場刷卡",
+          "note": "涵蓋國內飯店、主要航空、訂房網、直營旅行社，無上限"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "name": "電影院 / KTV / 展演售票",
+      "category": "food",
+      "keywords": ["電影", "威秀", "秀泰", "國賓", "影城", "ktv", "錢櫃", "好樂迪", "星聚點", "演唱會", "拓元", "兩廳院", "寬宏", "售票"],
+      "options": [
+        {
+          "card": "dawho",
+          "rate": 3.5,
+          "rateWhenDawhoCapped": 1.0,
+          "plan": "免切換",
+          "payMethod": "實體卡 / 線上",
+          "note": "月上限 $16,000 內免切換"
+        },
+        {
+          "card": "richart",
+          "rate": 3.3,
+          "plan": "好饗刷",
+          "payMethod": "實體卡 / 線上",
+          "note": "影城、KTV、展演售票平台皆納入"
+        }
+      ]
+    },
+    {
+      "id": "insurance",
+      "name": "保險費（保費一次付清）",
+      "category": "all",
+      "keywords": ["保費", "保險", "壽險", "產險", "車險", "旅平險"],
+      "options": [
+        {
+          "card": "richart",
+          "rate": 1.3,
+          "plan": "免切換",
+          "payMethod": "保費一次付清",
+          "note": "無條件免登錄享 1.3% 回饋；不佔當天切換次數"
+        },
+        {
+          "card": "cube",
+          "rate": 0,
+          "plan": "不適用",
+          "payMethod": "—",
+          "note": "一般保費多數不列入加碼回饋",
+          "excluded": true
+        },
+        {
+          "card": "dawho",
+          "rate": 0,
+          "plan": "不適用",
+          "payMethod": "—",
+          "note": "保費非大戶一般消費加碼範圍",
+          "excluded": true
+        }
+      ]
+    }
+  ],
+  "fallbackGeneral": {
+    "id": "general-fallback",
+    "name": "國內一般消費（未列於特定通路）",
+    "options": [
+      {
+        "card": "dawho",
+        "rate": 3.5,
+        "rateWhenDawhoCapped": 1.0,
+        "plan": "免切換",
+        "payMethod": "實體卡 / Apple Pay / LINE Pay",
+        "note": "月刷 $16,000 內 3.5%，超過仍有基本 1% 無上限（排除超商、全聯、稅費、學費）"
+      },
+      {
+        "card": "richart",
+        "rate": 2.0,
+        "plan": "假日刷",
+        "payMethod": "實體卡 / AP / LINE Pay",
+        "note": "僅限六日及國定假日不限通路 2%（平日一般消費僅 0.3%）",
+        "holidayOnly": true
+      },
+      {
+        "card": "richart",
+        "rate": 2.3,
+        "plan": "Pay 著刷",
+        "payMethod": "LINE Pay（若店家支援）",
+        "note": "若店家收 LINE Pay 且大戶額度已滿，切 Pay 著刷拿 2.3%"
+      }
+    ]
+  }
+}
